@@ -17,4 +17,24 @@ class Company(models.Model):
     active = models.BooleanField(default=True)
 
     def __str__(self):
-        return self.name
+        return self.name + '--' + self.location
+    
+#employee Model
+
+class Employee(models.Model):
+    name=models.CharField(max_length=50)
+    email=models.CharField(max_length=50)
+    address=models.CharField(max_length=100)
+    phone=models.CharField(max_length=15)
+    about=models.TextField()
+    position=models.CharField(max_length=50,choices=(
+        ('Project Manager','PM'),
+        ('Backend Developer','BD'),
+        ('QA Engineer','QA')
+    ))
+
+    company=models.ForeignKey(Company, on_delete=models.CASCADE) 
+    
+    def __str__(self):
+        return self.name + '--' + self.position + '--' + str(self.company)
+    

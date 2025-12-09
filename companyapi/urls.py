@@ -18,8 +18,12 @@ from django.contrib import admin
 from django.urls import path,include
 from .views import home_page
 
+admin.site.site_header = "ABC Comp Admin"
+admin.site.site_title = "Company Admin Portal"
+admin.site.index_title = "Welcome to ABC's Django Portal"
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('home/',home_page),
-    path('api/v1',include('api.urls'))
+    path('api/v1/',include('api.urls'))
 ]
